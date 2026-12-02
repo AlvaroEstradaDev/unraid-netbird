@@ -4,7 +4,7 @@
 <PLUGIN 
   name="netbird"
   author="Alvaro Estrada"
-  version="2026.11.27.1615"
+  version="2026.12.02.0122"
   launch="Settings/Netbird"
   pluginURL="https://raw.githubusercontent.com/AlvaroEstradaDev/unraid-netbird/main/plugin/netbird.plg"
   support="https://forums.unraid.net/topic/"
@@ -16,6 +16,10 @@
 <CHANGES>
 <![CDATA[
 
+### 2026.12.02.0122
+
+Automated update of Netbird to version 0.84.1.
+
 ### 2026.11.27.1615
 
 Automated update of Netbird to version 0.84.0.
@@ -23,10 +27,6 @@ Automated update of Netbird to version 0.84.0.
 ### 2026.11.21.1418
 
 Automated update of Netbird to version 0.83.2.
-
-### 2026.11.14.1302
-
-Automated update of Netbird to version 0.83.1.
 
 
 For older releases, see https://github.com/AlvaroEstradaDev/unraid-netbird/releases
@@ -65,14 +65,14 @@ if ($oldPlugin !== "") {
 </INLINE>
 </FILE>
 
-<FILE Name="/boot/config/plugins/netbird/0.84.0.tar.gz">
-<URL>https://github.com/netbirdio/netbird/releases/download/v0.84.0/netbird_0.84.0_linux_amd64.tar.gz</URL>
-<SHA256>2d570cd4edba9231bb2d71133d6d8128c19073d189ec319631ca43429b9e614e</SHA256>
+<FILE Name="/boot/config/plugins/netbird/0.84.1.tar.gz">
+<URL>https://github.com/netbirdio/netbird/releases/download/v0.84.1/netbird_0.84.1_linux_amd64.tar.gz</URL>
+<SHA256>f15fa32026307d58e41f8a7905d5f5448f902b3cb9af912f807fcc90aba18ded</SHA256>
 </FILE>
 
-<FILE Name="/boot/config/plugins/netbird/unraid-netbird-utils-2026.11.27.1615-noarch-1.txz">
-<URL>https://github.com/AlvaroEstradaDev/unraid-netbird/releases/download/2026.11.27.1615/unraid-netbird-utils-2026.11.27.1615-noarch-1.txz</URL>
-<SHA256>1b942ea4717b4583eca71fe9a082c3b98cae2afebbb268ab0147b5d16e1b93aa</SHA256>
+<FILE Name="/boot/config/plugins/netbird/unraid-netbird-utils-2026.12.02.0122-noarch-1.txz">
+<URL>https://github.com/AlvaroEstradaDev/unraid-netbird/releases/download/2026.12.02.0122/unraid-netbird-utils-2026.12.02.0122-noarch-1.txz</URL>
+<SHA256>0b4ba06b4b187fc7f4b4bd1593d9379c5d08e3834955a9d9e407ec0cde472b07</SHA256>
 </FILE>
 
 <!--
@@ -90,10 +90,10 @@ if [ -L "/etc/rc.d/rc.netbird" ]; then
     rm -f /etc/rc.d/rc.netbird
 fi
 
-upgradepkg --install-new /boot/config/plugins/netbird/unraid-netbird-utils-2026.11.27.1615-noarch-1.txz
+upgradepkg --install-new /boot/config/plugins/netbird/unraid-netbird-utils-2026.12.02.0122-noarch-1.txz
 
 mkdir -p /usr/local/emhttp/plugins/netbird/bin
-tar xzf /boot/config/plugins/netbird/0.84.0.tar.gz -C /usr/local/emhttp/plugins/netbird/bin netbird
+tar xzf /boot/config/plugins/netbird/0.84.1.tar.gz -C /usr/local/emhttp/plugins/netbird/bin netbird
 
 echo "state" > /boot/config/plugins/netbird/.gitignore
 
@@ -115,8 +115,8 @@ rm -f /var/log/plugins/netbird-trunk.plg
 netbird completion bash > /etc/bash_completion.d/netbird
 
 # cleanup old versions
-rm -f $(ls /boot/config/plugins/netbird/unraid-netbird-utils-*.txz 2>/dev/null | grep -v '2026.11.27.1615')
-rm -f $(ls /boot/config/plugins/netbird/*.tar.gz 2>/dev/null | grep -v '0.84.0')
+rm -f $(ls /boot/config/plugins/netbird/unraid-netbird-utils-*.txz 2>/dev/null | grep -v '2026.12.02.0122')
+rm -f $(ls /boot/config/plugins/netbird/*.tar.gz 2>/dev/null | grep -v '0.84.1')
 
 # check to see if the state file has been backed up to Unraid Connect
 if [ -d "/boot/.git" ]; then
@@ -139,7 +139,7 @@ fi
 echo ""
 echo "----------------------------------------------------"
 echo " netbird has been installed."
-echo " Version: 2026.11.27.1615"
+echo " Version: 2026.12.02.0122"
 echo "----------------------------------------------------"
 echo ""
 ]]>
